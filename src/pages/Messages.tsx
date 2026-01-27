@@ -72,16 +72,7 @@ export default function Messages() {
   return (
     <PageLayout>
       <div className="space-y-6">
-        <div className="flex justify-between items-center">
-          <h1 className="text-3xl font-bold text-gray-800">Messages</h1>
-          <button
-            onClick={() => navigate('/create-message')}
-            className="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg flex items-center space-x-2 transition-colors font-medium"
-          >
-            <Plus size={20} />
-            <span>Create Message</span>
-          </button>
-        </div>
+        <h1 className="text-3xl font-bold text-gray-800">Messages</h1>
 
         {loading ? (
           <div className="text-center py-12">
@@ -175,6 +166,17 @@ export default function Messages() {
           onClose={() => setSelectedMessage(null)}
         />
       )}
+
+      {/* Move the Create Message button to the bottom-right corner */}
+      <div className="fixed bottom-4 right-4">
+        <button
+          onClick={() => navigate('/create-message')}
+          className="bg-gray-600 hover:bg-gray-700 text-white px-6 py-3 rounded-lg flex items-center space-x-2 transition-colors font-medium"
+        >
+          <Plus size={20} />
+          <span>Create Message</span>
+        </button>
+      </div>
     </PageLayout>
   );
 }
